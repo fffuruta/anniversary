@@ -125,20 +125,28 @@ h2 {
 }
 
 .loading-screen {
-  align-content: center;
-  justify-items: center;
-  gap: 28px;
+  display: none; /* по умолчанию скрыт, пока нет класса screen--active */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
   color: #fff7f1;
   background:
     linear-gradient(135deg, rgba(47, 111, 94, 0.96), rgba(109, 29, 63, 0.98)),
     #2f6f5e;
 }
 
+/* Переопределяем сетку grid на flex для этого экрана */
 .loading-screen.screen--active {
+  display: flex;
   animation: none;
 }
 
+/* Точки загрузки (фиксируем ровно над текстом) */
 .loading-mark {
+  position: absolute;
+  bottom: calc(50% + 50px); 
   display: flex;
   height: 72px;
   align-items: center;
@@ -164,22 +172,24 @@ h2 {
   animation-delay: 320ms;
 }
 
-.loading-copy {
-  width: min(520px, 100%);
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
+/* Контейнер текста (всегда строго по центру экрана) */
+.loading-copy p {
+  margin: 0;
+  text-align: center;
 }
-
 .loading-copy p {
   min-width: 0;
   margin: 0;
   font-size: clamp(1.25rem, 5vw, 2.8rem);
   font-weight: 850;
   line-height: 1;
+  text-align: center; /* Центрируем сам текст внутри блока */
 }
 
+/* Полоса загрузки (фиксируем ровно под текстом) */
 .loading-track {
+  position: absolute;
+  top: calc(50% + 50px);
   width: min(520px, 100%);
   height: 18px;
   overflow: hidden;
@@ -200,6 +210,7 @@ h2 {
   );
   transition: width 90ms linear;
 }
+
 
 .timer-screen {
   align-items: center;
@@ -265,9 +276,13 @@ h2 {
 }
 
 .game-layout {
-  display: grid;
-  place-items: center;
-  gap: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(100svh - 48px); /* Ограничиваем всю секцию высотой экрана */
+  gap: 10px;
+  box-sizing: border-box;
 }
 
 .game-topline {
@@ -280,14 +295,17 @@ h2 {
   font-weight: 850;
 }
 
-.game-topline p {
-  margin: 0;
+.game-topline,
+.mobile-controls {
+  width: min(720px, 100%);
 }
 
 .game-stage {
   position: relative;
-  width: min(430px, 100%);
-  aspect-ratio: 43 / 62;
+  width: min(720px, 100%); /* Максимальная ширина блока на ПК */
+  height: 100%;
+  max-height: 56vh;
+  aspect-ratio: 16 / 11;    /* Новый горизонтальный формат */
   overflow: hidden;
   border: 3px solid #211a2c;
   border-radius: 8px;

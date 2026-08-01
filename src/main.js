@@ -9,12 +9,27 @@ const GIFT_HINT =
   'Подсказка: ищи там, где после долгого дня начинается самый мягкий вечер, а теплый плед умеет хранить маленькие секреты.';
 
 const MEMORIES = [
-  { src: '/photos/photo1.jpg', caption: 'первый любимый кадр' },
-  { src: '/photos/photo2.jpg', caption: 'тот самый день' },
-  { src: '/photos/photo3.jpg', caption: 'смеемся без причины' },
-  { src: '/photos/photo4.jpg', caption: 'место, где было хорошо' },
-  { src: '/photos/photo5.jpg', caption: 'еще один кусочек нас' },
-  { src: '/photos/photo6.jpg', caption: 'самая нежная пауза' },
+  { src: '/photos/photo1.jpg', caption: 'тут ми на пикничке в петергофи' },
+  { src: '/photos/photo2.jpg', caption: 'тоже петергофчик' },
+  { src: '/photos/photo3.jpg', caption: 'пикник афиши по памяти' },
+  { src: '/photos/photo4.jpg', caption: 'жмыхнуло после балтики 0' },
+  { src: '/photos/photo5.jpg', caption: 'в эрмитаже красивые' },
+  { src: '/photos/photo6.jpg', caption: 'еще эрмитажные экспонаты' },
+  { src: '/photos/photo7.jpg', caption: 'сибчик' },
+  { src: '/photos/photo8.jpg', caption: 'с новай годой!!' },
+  { src: '/photos/photo9.jpg', caption: 'загадочни туалет меморис' },
+  { src: '/photos/photo10.jpg', caption: 'скинкериимся' },
+  { src: '/photos/photo11.jpg', caption: 'сиськееее' },
+  { src: '/photos/photo12.jpg', caption: 'снежный питер' },
+  { src: '/photos/photo13.jpg', caption: 'факворлд в океанариуме' },
+  { src: '/photos/photo14.jpg', caption: 'поганяли шары и давольние' },
+  { src: '/photos/photo15.jpg', caption: 'рокет ублюдок зато мы ахуенные' },
+  { src: '/photos/photo16.jpg', caption: 'букащки' },
+  { src: '/photos/photo17.jpg', caption: 'какащки' },
+  { src: '/photos/photo18.jpg', caption: 'милащки' },
+  { src: '/photos/photo19.jpg', caption: 'пов: ты кассовый аппарат' },
+  { src: '/photos/photo20.jpg', caption: 'самые красивейшие' },
+
 ];
 
 const controlState = {
@@ -200,8 +215,8 @@ function startGame() {
   gameInstance = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'gameCanvas',
-    width: 430,
-    height: 620,
+    width: 720,
+    height: 520,
     backgroundColor: '#bde7f4',
     physics: {
       default: 'arcade',
