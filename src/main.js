@@ -6,7 +6,7 @@ const MUSIC_SRC = '/music/our-song.mp3';
 const RESTAURANT_MAP_URL =
   'https://yandex.ru/maps/?text=Askaneli%20%D0%98%D1%82%D0%B0%D0%BB%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%202%2C%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3';
 const GIFT_HINT =
-  'Подсказка: ищи там, где после долгого дня начинается самый мягкий вечер, а теплый плед умеет хранить маленькие секреты.';
+  'Подсказка: ищи там где утром, днем и вечером трапезничают вкуснейшей грязючностью';
 
 const MEMORIES = [
   { src: '/photos/photo1.jpg', caption: 'тут ми на пикничке в петергофи' },
@@ -215,8 +215,8 @@ function startGame() {
   gameInstance = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'gameCanvas',
-    width: 720,
-    height: 520,
+    width: 430,
+    height: 620,
     backgroundColor: '#bde7f4',
     physics: {
       default: 'arcade',
@@ -304,35 +304,62 @@ class AnniversaryPlatformer extends Phaser.Scene {
   }
 
   createTextures() {
-    this.createCanvasTexture('hero', 54, 66, (ctx) => {
-      ctx.fillStyle = '#2f6f5e';
-      roundRect(ctx, 15, 20, 25, 34, 10);
+    this.createCanvasTexture('smile', 48, 48, (ctx) => {
+      ctx.fillStyle = '#ffd66b';
+      ctx.beginPath();
+      ctx.arc(24, 24, 21, 0, Math.PI * 2);
       ctx.fill();
+      ctx.strokeStyle = '#c78320';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      // Глазки-звездочки или веселые глазки
+      ctx.fillStyle = '#211a2c';
+      ctx.beginPath();
+      ctx.arc(17, 20, 2.8, 0, Math.PI * 2);
+      ctx.arc(31, 20, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+      // Широкая улыбка (радость)
+      ctx.strokeStyle = '#211a2c';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(24, 26, 8, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.stroke();
+    });
+
+    this.createCanvasTexture('hero', 54, 66, (ctx) => {
+      ctx.fillStyle = '#f28ca4';
+      roundRect(ctx, 14, 22, 26, 32, 10);
+      ctx.fill();
+
       ctx.fillStyle = '#ffcf9f';
       roundRect(ctx, 12, 7, 31, 28, 12);
       ctx.fill();
-      ctx.fillStyle = '#5b2a36';
-      roundRect(ctx, 10, 5, 35, 13, 7);
+
+      ctx.fillStyle = '#e63946'; // Насыщенный красный цвет
+      roundRect(ctx, 9, 5, 36, 15, 8);
       ctx.fill();
-      ctx.fillStyle = '#6d1d3f';
-      ctx.fillRect(18, 42, 18, 9);
+      // Добавим прядки / хвостики по бокам, чтобы было похоже на прическу девочки
+      ctx.beginPath();
+      ctx.arc(11, 16, 6, 0, Math.PI * 2); // левый хвостик
+      ctx.arc(43, 16, 6, 0, Math.PI * 2); // правый хвостик
+      ctx.fillStyle = '#e63946';
+      ctx.fill();
+
+      // 4. Глазки (точки)
       ctx.fillStyle = '#211a2c';
       ctx.beginPath();
-      ctx.arc(22, 20, 2.4, 0, Math.PI * 2);
+      ctx.arc(21, 20, 2.4, 0, Math.PI * 2);
       ctx.arc(33, 20, 2.4, 0, Math.PI * 2);
       ctx.fill();
+
+      // 5. Улыбка
       ctx.strokeStyle = '#211a2c';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(27, 25, 7, 0.18 * Math.PI, 0.82 * Math.PI);
+      ctx.arc(27, 24, 6, 0.18 * Math.PI, 0.82 * Math.PI);
       ctx.stroke();
-      ctx.fillStyle = '#ef6f8e';
-      ctx.beginPath();
-      ctx.arc(27, 2, 8, Math.PI, 0);
-      ctx.arc(43, 2, 8, Math.PI, 0);
-      ctx.bezierCurveTo(53, 12, 35, 24, 35, 24);
-      ctx.bezierCurveTo(35, 24, 17, 12, 27, 2);
-      ctx.fill();
+
+
     });
 
     this.createCanvasTexture('heart', 44, 40, (ctx) => {
@@ -518,7 +545,7 @@ class AnniversaryPlatformer extends Phaser.Scene {
     this.physics.add.collider(this.player, this.platforms);
     this.physics.add.collider(this.enemies, this.platforms);
     this.physics.add.overlap(this.player, this.hearts, (_player, heart) => this.collectHeart(heart));
-    this.physics.add.collider(this.player, this.enemies, (player, enemy) => this.touchEnemy(player, enemy));
+    this.physics.add.overlap(this.player, this.enemies, (player, enemy) => this.touchEnemy(player, enemy));
     this.physics.add.overlap(this.player, this.finishZone, () => this.finishLevel());
   }
 
@@ -541,22 +568,48 @@ class AnniversaryPlatformer extends Phaser.Scene {
     this.updateHud();
   }
 
-  touchEnemy(player, enemy) {
-    if (!enemy.active) {
+touchEnemy(player, enemy) {
+    if (!enemy.active || enemy.isConverted) {
       return;
     }
 
-    const stomped = player.body.velocity.y > 120 && player.y < enemy.y - 10;
+    // Вычисляем нижнюю точку игрока (его ступни)
+    const playerBottom = player.y + (player.body.height / 2);
+    // Верхняя часть врага
+    const enemyTop = enemy.y - (enemy.body.height / 2);
 
-    if (stomped) {
-      enemy.disableBody(true, true);
-      player.setVelocityY(-470);
+    // Если ступни игрока выше или на уровне верхушки врага, Игрок падает вниз
+    const isFalling = player.body.velocity.y >= 0;
+    const isLandingOnTop = playerBottom <= enemyTop + 18 && isFalling;
+
+    if (isLandingOnTop) {
+      enemy.isConverted = true;
+      enemy.setVelocity(0, 0);
+      enemy.body.enable = false;
+
+      // Превращаем в улыбку
+      enemy.setTexture('smile');
+
+      // Подбрасываем игрока вверх
+      player.setVelocityY(-480);
       this.squishedSmiles += 1;
       this.cameras.main.shake(80, 0.0025);
       this.updateHud();
+
+      // Анимация исчезновения улыбки
+      this.tweens.add({
+        targets: enemy,
+        y: enemy.y - 30,
+        alpha: 0,
+        scale: 1.2,
+        duration: 400,
+        onComplete: () => enemy.destroy(),
+      });
+
       return;
     }
 
+    // Если врезался сбоку — откидываем
     this.resetPlayer();
   }
 
@@ -566,11 +619,29 @@ class AnniversaryPlatformer extends Phaser.Scene {
     this.player.setVelocity(0, 0);
   }
 
-  finishLevel() {
+finishLevel() {
     if (this.finished) {
       return;
     }
 
+    // Проверяем, остались ли еще несобранные сердечки
+    const remainingHearts = this.hearts.countActive(true);
+
+    if (remainingHearts > 0) {
+      // Если сердечки еще есть, показываем предупреждение или просто не пускаем
+      // Можно вывести подсказку в консоль или на экран, например:
+      // alert('Собери все сердечки!'); 
+      
+      // Отталкиваем игрока назад от финиша, чтобы не прошел
+      this.player.setVelocityX(-300);
+      this.player.setVelocityY(-200);
+      
+      // Небольшая тряска камеры для акцента
+      this.cameras.main.shake(100, 0.003);
+      return; 
+    }
+
+    // Если все сердечки собраны — завершаем уровень как обычно
     this.finished = true;
     this.physics.pause();
     this.player.setVelocity(0, 0);
@@ -655,11 +726,9 @@ function moveGallery(direction) {
 
 function renderGallery() {
   const deck = $('[data-polaroid-deck]');
-  const dots = $('[data-gallery-dots]');
   const complete = $('[data-gallery-complete]');
 
   deck.innerHTML = '';
-  dots.innerHTML = '';
 
   MEMORIES.forEach((memory, index) => {
     const position = index - galleryIndex;
@@ -694,14 +763,7 @@ function renderGallery() {
     deck.appendChild(card);
   });
 
-  MEMORIES.forEach((_memory, index) => {
-    const dot = document.createElement('span');
-    dot.classList.toggle('is-active', index === galleryIndex);
-    dots.appendChild(dot);
-  });
-
-  $('[data-gallery-prev]').disabled = galleryIndex === 0;
-  $('[data-gallery-next]').disabled = galleryIndex === MEMORIES.length - 1;
+  // Кнопку "Найти подарок" показываем только на последней фотографии
   complete.classList.toggle('is-hidden', galleryIndex !== MEMORIES.length - 1);
 }
 
