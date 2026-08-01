@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff7f1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Наша годовщина</title>
+  </head>
+  <body>
+    <main id="app">
+      <section class="screen loading-screen screen--active" data-screen="loading" aria-live="polite">
+        <div class="loading-mark" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="loading-copy">
+          <p>собираю нашу историю</p>
+        </div>
+        <div class="loading-track" aria-label="Загрузка">
+          <div class="loading-fill" data-loading-fill></div>
+        </div>
+      </section>
+
+      <section class="screen timer-screen" data-screen="timer">
+        <div class="page-shell timer-layout">
+          <div class="timer-copy">
+            <p class="eyebrow">2 августа 2025</p>
+            <h1>Мы вместе уже</h1>
+            <p class="timer-note">и счетчик все еще улыбается каждую секунду</p>
+          </div>
+          <div class="time-grid" aria-label="Время вместе">
+            <article class="time-cell">
+              <strong data-time="years">00</strong>
+              <span>лет</span>
+            </article>
+            <article class="time-cell">
+              <strong data-time="months">00</strong>
+              <span>месяцев</span>
+            </article>
+            <article class="time-cell">
+              <strong data-time="days">00</strong>
+              <span>дней</span>
+            </article>
+            <article class="time-cell">
+              <strong data-time="hours">00</strong>
+              <span>часов</span>
+            </article>
+            <article class="time-cell">
+              <strong data-time="minutes">00</strong>
+              <span>минут</span>
+            </article>
+            <article class="time-cell">
+              <strong data-time="seconds">00</strong>
+              <span>секунд</span>
+            </article>
+          </div>
+          <button class="primary-action" type="button" data-go="game">
+            <span>Перейти к игре</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen game-screen" data-screen="game">
+        <div class="page-shell game-layout">
+          <header class="game-topline">
+            <p>Сердечки: <strong data-heart-count>0</strong>/<span data-heart-total>0</span></p>
+            <p>Улыбки: <strong data-smile-count>0</strong></p>
+          </header>
+          <div class="game-stage">
+            <div id="gameCanvas" class="game-canvas" aria-label="Мини-игра"></div>
+            <div class="finish-panel is-hidden" data-game-finish>
+              <h2>Финиш!</h2>
+              <p>Грустные смайлики побеждены, сердечки собраны, можно идти дальше.</p>
+              <button class="primary-action" type="button" data-go="gallery">
+                <span>Открыть альбом</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+          <div class="mobile-controls" aria-label="Управление">
+            <button class="control-button" type="button" data-control="left" aria-label="Влево">‹</button>
+            <button class="control-button control-button--jump" type="button" data-control="jump" aria-label="Прыжок">⌃</button>
+            <button class="control-button" type="button" data-control="right" aria-label="Вправо">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen gallery-screen" data-screen="gallery">
+        <div class="page-shell gallery-layout">
+          <header class="section-heading">
+            <p class="eyebrow">полароиды</p>
+            <h2>Наши кадры</h2>
+          </header>
+          <div class="gallery-actions">
+            <button class="icon-button" type="button" data-music-toggle aria-label="Включить музыку" title="Музыка">♪</button>
+          </div>
+          <div class="polaroid-deck" data-polaroid-deck aria-live="polite"></div>
+          <div class="gallery-controls">
+            <button class="icon-button" type="button" data-gallery-prev aria-label="Предыдущее фото">‹</button>
+            <div class="gallery-dots" data-gallery-dots aria-hidden="true"></div>
+            <button class="icon-button" type="button" data-gallery-next aria-label="Следующее фото">›</button>
+          </div>
+          <button class="primary-action gallery-next-page is-hidden" type="button" data-go="gift" data-gallery-complete>
+            <span>Найти подарок</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen gift-screen" data-screen="gift">
+        <div class="page-shell gift-layout">
+          <p class="eyebrow">маленький квест</p>
+          <h2>Теперь найди подарок</h2>
+          <p class="gift-hint" data-gift-hint></p>
+          <button class="primary-action" type="button" data-go="final">
+            <span>Я нашла подарок</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen final-screen" data-screen="final">
+        <div class="page-shell final-layout">
+          <p class="eyebrow">вечер для нас</p>
+          <h2>Askaneli</h2>
+          <p class="final-message">Хочу пригласить тебя в грузинский ресторан и продолжить этот день уже вдвоем, за вкусным ужином и новыми воспоминаниями.</p>
+          <address>Итальянская ул., 2, Санкт-Петербург</address>
+          <a class="primary-action" data-map-link target="_blank" rel="noreferrer">
+            <span>Открыть адрес</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
