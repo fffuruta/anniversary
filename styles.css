@@ -1,0 +1,719 @@
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #211a2c;
+  background: #fff7f1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background:
+    linear-gradient(90deg, rgba(47, 111, 94, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(109, 29, 63, 0.06) 1px, transparent 1px),
+    #fff7f1;
+  background-size: 34px 34px;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+
+.screen {
+  display: none;
+  min-height: 100svh;
+  padding: max(24px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+}
+
+.screen--active {
+  display: grid;
+  animation: screenIn 540ms ease both;
+}
+
+.page-shell {
+  width: min(1080px, 100%);
+  margin: auto;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #2f6f5e;
+  font-size: clamp(0.78rem, 1.5vw, 0.92rem);
+  font-weight: 850;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: #211a2c;
+  letter-spacing: 0;
+  line-height: 0.96;
+}
+
+h1 {
+  max-width: 9ch;
+  font-size: clamp(4rem, 13vw, 9.4rem);
+}
+
+h2 {
+  font-size: clamp(3rem, 10vw, 7.5rem);
+}
+
+.primary-action {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 15px 22px;
+  border: 2px solid #211a2c;
+  border-radius: 8px;
+  color: #fff7f1;
+  background: #211a2c;
+  box-shadow: 7px 7px 0 #ffd66b;
+  cursor: pointer;
+  font-weight: 850;
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.primary-action:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 4px 4px 0 #ffd66b;
+}
+
+.primary-action:focus-visible,
+.icon-button:focus-visible,
+.control-button:focus-visible {
+  outline: 3px solid #70bde4;
+  outline-offset: 4px;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.loading-screen {
+  display: none; /* по умолчанию скрыт, пока нет класса screen--active */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  color: #fff7f1;
+  background:
+    linear-gradient(135deg, rgba(47, 111, 94, 0.96), rgba(109, 29, 63, 0.98)),
+    #2f6f5e;
+}
+
+/* Переопределяем сетку grid на flex для этого экрана */
+.loading-screen.screen--active {
+  display: flex;
+  animation: none;
+}
+
+/* Точки загрузки (фиксируем ровно над текстом) */
+.loading-mark {
+  position: absolute;
+  bottom: calc(50% + 50px); 
+  display: flex;
+  height: 72px;
+  align-items: center;
+  gap: 12px;
+}
+
+.loading-mark span {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #ffd66b;
+  animation: pulseDot 920ms ease-in-out infinite alternate;
+}
+
+.loading-mark span:nth-child(2) {
+  background: #ff8c61;
+  animation-delay: 160ms;
+}
+
+.loading-mark span:nth-child(3) {
+  background: #ef6f8e;
+  animation-delay: 320ms;
+}
+
+/* Контейнер текста (всегда строго по центру экрана) */
+.loading-copy p {
+  margin: 0;
+  text-align: center;
+}
+.loading-copy p {
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(1.25rem, 5vw, 2.8rem);
+  font-weight: 850;
+  line-height: 1;
+  text-align: center; /* Центрируем сам текст внутри блока */
+}
+
+/* Полоса загрузки (фиксируем ровно под текстом) */
+.loading-track {
+  position: absolute;
+  top: calc(50% + 50px);
+  width: min(520px, 100%);
+  height: 18px;
+  overflow: hidden;
+  border: 2px solid #fff7f1;
+  border-radius: 999px;
+  background: rgba(255, 247, 241, 0.16);
+}
+
+.loading-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    135deg,
+    #ffd66b 0 16px,
+    #ff8c61 16px 32px,
+    #ef6f8e 32px 48px
+  );
+  transition: width 90ms linear;
+}
+
+
+.timer-screen {
+  align-items: center;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.32), transparent 55%),
+    #fff7f1;
+}
+
+.timer-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(320px, 1fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 80px);
+}
+
+.timer-copy {
+  display: grid;
+  gap: 24px;
+}
+
+.timer-note {
+  max-width: 430px;
+  margin: 0;
+  color: #6d1d3f;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 650;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(130px, 1fr));
+  gap: 14px;
+}
+
+.time-cell {
+  min-height: 128px;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 18px;
+  border: 2px solid #211a2c;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 5px 5px 0 rgba(109, 29, 63, 0.16);
+}
+
+.time-cell strong {
+  color: #ef4f7a;
+  font-size: clamp(2.35rem, 6vw, 4.7rem);
+  line-height: 0.86;
+}
+
+.time-cell span {
+  color: #2f6f5e;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.game-screen {
+  background:
+    linear-gradient(180deg, #bde7f4 0%, #f8f6df 72%, #fff7f1 100%),
+    #bde7f4;
+}
+
+.game-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: calc(100svh - 40px);
+  box-sizing: border-box;
+}
+
+
+.game-topline,
+.mobile-controls {
+  width: min(430px, 100%); /* Возвращаем ширину под вертикальный формат */
+}
+
+.game-topline,
+.mobile-controls {
+  width: min(720px, 100%);
+}
+
+.game-stage {
+  position: relative;
+  width: min(430px, 100%);
+  /* Главный фокус: игра подстраивается под экран, сохраняя вертикальные пропорции 43/62 */
+  height: min(620px, 52svh); 
+  aspect-ratio: 43 / 62;
+  overflow: hidden;
+  border: 3px solid #211a2c;
+  border-radius: 8px;
+  background: #bde7f4;
+  box-shadow: 8px 8px 0 rgba(47, 111, 94, 0.26);
+}
+
+.game-canvas,
+.game-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.finish-panel {
+  position: absolute;
+  inset: 18px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  padding: 24px;
+  border: 2px solid #211a2c;
+  border-radius: 8px;
+  text-align: center;
+  background: rgba(255, 247, 241, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+.finish-panel h2 {
+  font-size: clamp(2.6rem, 12vw, 5.4rem);
+}
+
+.finish-panel p {
+  max-width: 320px;
+  margin: 0;
+  color: #6d1d3f;
+  font-weight: 700;
+}
+
+.mobile-controls {
+  width: min(430px, 100%);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.control-button,
+.icon-button {
+  display: grid;
+  place-items: center;
+  border: 2px solid #211a2c;
+  border-radius: 8px;
+  color: #211a2c;
+  background: #ffffff;
+  cursor: pointer;
+  font-weight: 900;
+  transition:
+    transform 140ms ease,
+    background 140ms ease;
+  touch-action: none;
+  user-select: none;
+}
+
+.control-button {
+  min-height: 62px;
+  font-size: 2.2rem;
+}
+
+.control-button--jump {
+  background: #ffd66b;
+}
+
+.control-button.is-active,
+.icon-button.is-active {
+  transform: translateY(2px);
+  background: #ef6f8e;
+  color: #fff7f1;
+}
+
+.gallery-screen {
+  background:
+    linear-gradient(180deg, rgba(47, 111, 94, 0.12), transparent 34%),
+    #fff7f1;
+}
+
+.gallery-layout {
+  min-height: calc(100svh - 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between; /* Распределяем элементы по высоте экрана */
+  padding-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.section-heading {
+  width: 100%;
+  text-align: center;
+}
+
+.gallery-actions {
+  width: min(430px, 100%);
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+/* Кнопка музыки — делаем её заметной */
+.icon-button {
+  width: 48px;
+  height: 48px;
+  font-size: 1.8rem;
+  background: #ffd66b; /* Сделаем её поярче, чтобы точно было видно */
+  z-index: 10;
+}
+
+.icon-button.is-unavailable {
+  color: #7f7280;
+  background: #eee7e4;
+}
+
+.polaroid-deck {
+  position: relative;
+  width: min(430px, 100%);
+  height: 460px; /* Фиксированная удобная высота для карточек */
+  touch-action: pan-y;
+  margin: auto 0;
+}
+
+.polaroid-card {
+  --drag-x: 0px;
+  --drag-rotate: 0deg;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 14px;
+  padding: 16px 16px 22px;
+  border: 2px solid rgba(33, 26, 44, 0.15);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 18px 34px rgba(33, 26, 44, 0.16);
+  transform-origin: 50% 88%;
+  transition:
+    transform 320ms ease,
+    opacity 320ms ease;
+}
+
+.polaroid-card[data-position="0"] {
+  opacity: 1;
+  transform: translateX(var(--drag-x)) rotate(var(--drag-rotate));
+}
+
+.polaroid-card[data-position="1"] {
+  opacity: 0.72;
+  transform: translateX(24px) scale(0.94) rotate(4deg);
+}
+
+.polaroid-card[data-position="-1"] {
+  opacity: 0.72;
+  transform: translateX(-24px) scale(0.94) rotate(-4deg);
+}
+
+.polaroid-card[data-position="2"],
+.polaroid-card[data-position="-2"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.polaroid-deck.is-dragging .polaroid-card {
+  transition: none;
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #2f6f5e;
+}
+
+.photo-frame img,
+.photo-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Фото заполнит рамку аккуратно */
+}
+
+.photo-fallback {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(135deg, rgba(255, 214, 107, 0.82), rgba(239, 111, 142, 0.82)),
+    #ffcf9f;
+}
+
+.photo-fallback span {
+  color: #ffffff;
+  font-size: clamp(5rem, 22vw, 8rem);
+  font-weight: 950;
+}
+
+.polaroid-card p {
+  margin: 0;
+  color: #6d1d3f;
+  font-size: clamp(1rem, 3.5vw, 1.35rem);
+  font-weight: 850;
+  text-align: center;
+}
+
+/* Полностью скрываем старый блок с точками и кнопками под галереей */
+.gallery-controls {
+  display: none !important;
+}
+
+.gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gallery-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(33, 26, 44, 0.25);
+}
+
+.gallery-dots span.is-active {
+  width: 28px;
+  background: #2f6f5e;
+}
+
+.gallery-next-page {
+  width: min(430px, 100%);
+  margin-top: 10px;
+}
+
+.gift-screen {
+  align-items: center;
+  background:
+    linear-gradient(180deg, rgba(255, 214, 107, 0.28), transparent 44%),
+    #fff7f1;
+}
+
+.gift-layout {
+  display: grid;
+  gap: 24px;
+}
+
+.gift-layout h2 {
+  max-width: 9ch;
+}
+
+.gift-hint {
+  max-width: 760px;
+  margin: 0;
+  color: #6d1d3f;
+  font-size: clamp(1.45rem, 4vw, 2.6rem);
+  font-weight: 850;
+  line-height: 1.12;
+}
+
+.final-screen {
+  align-items: center;
+  color: #fff7f1;
+  background:
+    linear-gradient(135deg, rgba(33, 26, 44, 0.96), rgba(47, 111, 94, 0.96)),
+    #211a2c;
+}
+
+.final-layout {
+  display: grid;
+  gap: 22px;
+}
+
+.final-layout .eyebrow,
+.final-layout h2 {
+  color: #ffd66b;
+}
+
+.final-message {
+  max-width: 780px;
+  margin: 0;
+  font-size: clamp(1.35rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+address {
+  max-width: 520px;
+  color: #fff7f1;
+  font-size: clamp(1rem, 2.4vw, 1.35rem);
+  font-style: normal;
+  font-weight: 750;
+}
+
+.final-layout .primary-action {
+  color: #211a2c;
+  background: #ffd66b;
+  box-shadow: 7px 7px 0 #ef6f8e;
+}
+
+@keyframes screenIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseDot {
+  from {
+    transform: translateY(0) scale(0.78);
+  }
+  to {
+    transform: translateY(-14px) scale(1.05);
+  }
+}
+
+@media (min-width: 760px) {
+  .mobile-controls {
+    grid-template-columns: repeat(3, 76px);
+    justify-content: center;
+  }
+}
+
+@media (max-width: 760px) {
+    .game-stage {
+    height: 760;
+    max-height: 58svh; /* На мобилках игра займет до 58% высоты экрана */
+  }
+  .screen {
+    padding: max(18px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+      max(18px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+
+  .timer-layout {
+    min-height: calc(100svh - 36px);
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 28px;
+  }
+
+  h1 {
+    max-width: 11ch;
+    font-size: clamp(3.55rem, 18vw, 5rem);
+  }
+
+  h2 {
+    font-size: clamp(3.3rem, 20vw, 5.6rem);
+  }
+
+  .time-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .time-cell {
+    min-height: 104px;
+    padding: 14px;
+  }
+
+  .time-cell strong {
+    font-size: clamp(2.2rem, 14vw, 3.9rem);
+  }
+
+  .primary-action {
+    width: 100%;
+    max-width: 430px;
+  }
+
+  .game-stage {
+    max-height: 66svh;
+  }
+
+  .polaroid-deck {
+    min-height: 330px;
+    height: min(42svh, 390px);
+  }
+
+  .gallery-layout {
+    min-height: calc(100svh - 36px);
+    gap: 10px;
+  }
+}
+
+@media (max-width: 390px) {
+  .time-cell {
+    min-height: 96px;
+  }
+
+  .time-cell span {
+    font-size: 0.82rem;
+  }
+
+  .game-topline {
+    font-size: 0.86rem;
+  }
+
+  .control-button {
+    min-height: 56px;
+  }
+
+  .polaroid-card {
+    padding: 14px 14px 22px;
+  }
+}
